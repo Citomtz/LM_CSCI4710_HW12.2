@@ -2,7 +2,7 @@
 
 import random
 
-def simulate_game(num_doors, user_pick, switch):
+def game(num_doors, user_pick, switch):
     doors = list(range(num_doors))
     car = random.choice(doors)
     pick = user_pick
@@ -20,14 +20,14 @@ def simulate_game(num_doors, user_pick, switch):
                 break
     return pick == car
 
-def run_simulation(num_doors, user_pick, num_games=1000):
+def run_game(num_doors, user_pick, num_games=1000):
     stay_wins = 0
     switch_wins = 0
 
     for _ in range(num_games):
-        if simulate_game(num_doors, user_pick, switch=False):
+        if game(num_doors, user_pick, switch=False):
             stay_wins += 1
-        if simulate_game(num_doors, user_pick, switch=True):
+        if game(num_doors, user_pick, switch=True):
             switch_wins += 1
 
     stay_rate = stay_wins/num_games
@@ -44,7 +44,7 @@ def main():
                 print("Invalid door choice.")
                 continue
 
-            stay_rate, switch_rate = run_simulation(num_doors, user_pick)
+            stay_rate, switch_rate = run_game(num_doors, user_pick)
 
             print(f"\nStay win percentage: {stay_rate:.2%}")
             print(f"Switch win percentage: {switch_rate:.2%}")
